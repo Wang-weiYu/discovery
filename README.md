@@ -26,8 +26,3 @@ dependencies — install those with extras, e.g. `pip install -e ".[docs]"`.
 
 Full documentation — guide, tutorials, the model cookbook, and the API
 reference — is at **https://nanograv.github.io/discovery/**.
-
-## Looking for the old README?
-
-The previous README user guide has moved — you can find it
-[here](dev_architecture/old_readme/README.md).

@@ -77,9 +77,7 @@ docs = [
 ]
 
 [project.urls]
-# Documentation = "https://github.com/microsoft/python-package-template/tree/main#readme"
 Source = "https://github.com/vallis/discovery"
-# Tracker = "https://github.com/microsoft/python-package-template/issues"
 
 [tool.flit.module]
 name = "discovery"

@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Pylint Configuration &#8212; Discovery 0.5 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="_static/documentation_options.js?v=db78e746"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pylint';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Discovery 0.5 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quick Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/model_summary.html">
+    Inspecting a model
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/basic_likelihood.html">
+    Basic Likelihood
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/curn_example.html">
+    How best to run a CURN model
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/params_example.html">
+    Fast likelihood evaluation with Params
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/optimal_statistic.html">
+    Optimal Statistic
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/simulations.html">
+    Simulations
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/cookbook_models.html">
+    Model cookbook
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="tutorials/cw_extsignal_example.html">
+    Sampling a continuous-wave signal on its own Fourier basis
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="examples.html">
+    More examples
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="components/noise_signals.html">
+    Noise and Signal Components
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="components/chromatic_noise.html">
+    Chromatic noise analyses
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="components/priors_spectra.html">
+    GP Priors and Spectra
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="components/orf.html">
+    Overlap Reduction Functions
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="components/delays.html">
+    Deterministic Delays
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="guide/data_model.html">
+    Data Model
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="guide/pulsar_data.html">
+    Pulsar Data
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="developer.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="advanced/conditional_sampling.html">
+    Conditional Sampling of GP Coefficients
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="advanced/single_precision.html">
+    Single-precision likelihoods (and the reference–delta trick)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="metamatrix.html">
+    Metamatrix: graph-based kernels (user guide)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quick Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/model_summary.html">
+    Inspecting a model
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/basic_likelihood.html">
+    Basic Likelihood
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/curn_example.html">
+    How best to run a CURN model
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/params_example.html">
+    Fast likelihood evaluation with Params
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/optimal_statistic.html">
+    Optimal Statistic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/simulations.html">
+    Simulations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/cookbook_models.html">
+    Model cookbook
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/cw_extsignal_example.html">
+    Sampling a continuous-wave signal on its own Fourier basis
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    More examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="components/noise_signals.html">
+    Noise and Signal Components
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="components/chromatic_noise.html">
+    Chromatic noise analyses
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="components/priors_spectra.html">
+    GP Priors and Spectra
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="components/orf.html">
+    Overlap Reduction Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="components/delays.html">
+    Deterministic Delays
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/data_model.html">
+    Data Model
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/pulsar_data.html">
+    Pulsar Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="developer.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="advanced/conditional_sampling.html">
+    Conditional Sampling of GP Coefficients
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="advanced/single_precision.html">
+    Single-precision likelihoods (and the reference–delta trick)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="metamatrix.html">
+    Metamatrix: graph-based kernels (user guide)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Pylint Configuration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pylint-configuration">
+<h1>Pylint Configuration<a class="headerlink" href="#pylint-configuration" title="Link to this heading">#</a></h1>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[MASTER]</span>
+
+<span class="c1"># A comma-separated list of package or module names from where C extensions may</span>
+<span class="c1"># be loaded. Extensions are loading into the active Python interpreter and may</span>
+<span class="c1"># run arbitrary code.</span>
+<span class="na">extension-pkg-whitelist</span><span class="o">=</span><span class="s">numpy,torch,cv2,pyodbc,pydantic,ciso8601,netcdf4,scipy</span>
+
+<span class="c1"># Add files or directories to the blacklist. They should be base names, not</span>
+<span class="c1"># paths.</span>
+<span class="na">ignore</span><span class="o">=</span><span class="s">CVS</span>
+
+<span class="c1"># Add files or directories matching the regex patterns to the blacklist. The</span>
+<span class="c1"># regex matches against base names, not paths.</span>
+<span class="na">ignore-patterns</span><span class="o">=</span><span class="s">test.*?py,conftest.py</span>
+
+<span class="c1"># Python code to execute, usually for sys.path manipulation such as</span>
+<span class="c1"># pygtk.require().</span>
+<span class="na">init-hook</span><span class="o">=</span><span class="s">'import sys; sys.setrecursionlimit(8 * sys.getrecursionlimit())'</span>
+
+<span class="c1"># Use multiple processes to speed up Pylint. Specifying 0 will auto-detect the</span>
+<span class="c1"># number of processors available to use.</span>
+<span class="na">jobs</span><span class="o">=</span><span class="s">0</span>
+
+<span class="c1"># Control the amount of potential inferred values when inferring a single</span>
+<span class="c1"># object. This can help the performance when dealing with large functions or</span>
+<span class="c1"># complex, nested conditions.</span>
+<span class="na">limit-inference-results</span><span class="o">=</span><span class="s">100</span>
+
+<span class="c1"># List of plugins (as comma separated values of python module names) to load,</span>
+<span class="c1"># usually to register additional checkers.</span>
+
+<span class="c1"># Pickle collected data for later comparisons.</span>
+<span class="na">persistent</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Specify a configuration file.</span>
+<span class="c1">#rcfile=</span>
+
+<span class="c1"># When enabled, pylint would attempt to guess common misconfiguration and emit</span>
+<span class="c1"># user-friendly hints instead of false-positive error messages.</span>
+<span class="na">suggestion-mode</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Allow loading of arbitrary C extensions. Extensions are imported into the</span>
+<span class="c1"># active Python interpreter and may run arbitrary code.</span>
+<span class="na">unsafe-load-any-extension</span><span class="o">=</span><span class="s">no</span>
+
+
+<span class="k">[MESSAGES CONTROL]</span>
+
+<span class="c1"># Only show warnings with the listed confidence levels. Leave empty to show</span>
+<span class="c1"># all. Valid levels: HIGH, INFERENCE, INFERENCE_FAILURE, UNDEFINED.</span>
+<span class="na">confidence</span><span class="o">=</span>
+
+<span class="c1"># Disable the message, report, category or checker with the given id(s). You</span>
+<span class="c1"># can either give multiple identifiers separated by comma (,) or put this</span>
+<span class="c1"># option multiple times (only on the command line, not in the configuration</span>
+<span class="c1"># file where it should appear only once). You can also use "--disable=all" to</span>
+<span class="c1"># disable everything first and then reenable specific checks. For example, if</span>
+<span class="c1"># you want to run only the similarities checker, you can use "--disable=all</span>
+<span class="c1"># --enable=similarities". If you want to run only the classes checker, but have</span>
+<span class="c1"># no Warning level messages displayed, use "--disable=all --enable=classes</span>
+<span class="c1"># --disable=W".</span>
+<span class="c1">#disable=</span>
+<span class="c1"># Enable the message, report, category or checker with the given id(s). You can</span>
+<span class="c1"># either give multiple identifier separated by comma (,) or put this option</span>
+<span class="c1"># multiple time (only on the command line, not in the configuration file where</span>
+<span class="c1"># it should appear only once). See also the "--disable" option for examples.</span>
+<span class="na">enable</span><span class="o">=</span><span class="s">c-extension-no-member</span>
+
+
+<span class="k">[REPORTS]</span>
+
+<span class="c1"># Python expression which should return a score less than or equal to 10. You</span>
+<span class="c1"># have access to the variables 'error', 'warning', 'refactor', and 'convention'</span>
+<span class="c1"># which contain the number of messages in each category, as well as 'statement'</span>
+<span class="c1"># which is the total number of statements analyzed. This score is used by the</span>
+<span class="c1"># global evaluation report (RP0004).</span>
+<span class="na">evaluation</span><span class="o">=</span><span class="s">10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)</span>
+
+<span class="c1"># Template used to display messages. This is a python new-style format string</span>
+<span class="c1"># used to format the message information. See doc for all details.</span>
+<span class="c1">#msg-template=</span>
+
+<span class="c1"># Set the output format. Available formats are text, parseable, colorized, json</span>
+<span class="c1"># and msvs (visual studio). You can also give a reporter class, e.g.</span>
+<span class="c1"># mypackage.mymodule.MyReporterClass.</span>
+<span class="na">output-format</span><span class="o">=</span><span class="s">text</span>
+
+<span class="c1"># Tells whether to display a full report or only the messages.</span>
+<span class="na">reports</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># Activate the evaluation score.</span>
+<span class="na">score</span><span class="o">=</span><span class="s">yes</span>
+
+
+<span class="k">[REFACTORING]</span>
+
+<span class="c1"># Maximum number of nested blocks for function / method body</span>
+<span class="na">max-nested-blocks</span><span class="o">=</span><span class="s">5</span>
+
+<span class="c1"># Complete name of functions that never returns. When checking for</span>
+<span class="c1"># inconsistent-return-statements if a never returning function is called then</span>
+<span class="c1"># it will be considered as an explicit return statement and no message will be</span>
+<span class="c1"># printed.</span>
+<span class="na">never-returning-functions</span><span class="o">=</span><span class="s">sys.exit</span>
+
+
+<span class="k">[BASIC]</span>
+
+<span class="c1"># Naming style matching correct argument names.</span>
+<span class="na">argument-naming-style</span><span class="o">=</span><span class="s">snake_case</span>
+
+<span class="c1"># Regular expression matching correct argument names. Overrides argument-</span>
+<span class="c1"># naming-style.</span>
+<span class="c1">#argument-rgx=</span>
+
+<span class="c1"># Naming style matching correct attribute names.</span>
+<span class="na">attr-naming-style</span><span class="o">=</span><span class="s">snake_case</span>
+
+<span class="c1"># Regular expression matching correct attribute names. Overrides attr-naming-</span>
+<span class="c1"># style.</span>
+<span class="c1">#attr-rgx=</span>
+
+<span class="c1"># Bad variable names which should always be refused, separated by a comma.</span>
+<span class="na">bad-names</span><span class="o">=</span><span class="s">foo,</span>
+<span class="w">          </span><span class="na">bar,</span>
+<span class="w">          </span><span class="na">baz,</span>
+<span class="w">          </span><span class="na">toto,</span>
+<span class="w">          </span><span class="na">tutu,</span>
+<span class="w">          </span><span class="na">tata</span>
+
+<span class="c1"># Naming style matching correct class attribute names.</span>
+<span class="na">class-attribute-naming-style</span><span class="o">=</span><span class="s">any</span>
+
+<span class="c1"># Regular expression matching correct class attribute names. Overrides class-</span>
+<span class="c1"># attribute-naming-style.</span>
+<span class="c1">#class-attribute-rgx=</span>
+
+<span class="c1"># Naming style matching correct class names.</span>
+<span class="na">class-naming-style</span><span class="o">=</span><span class="s">PascalCase</span>
+
+<span class="c1"># Regular expression matching correct class names. Overrides class-naming-</span>
+<span class="c1"># style.</span>
+<span class="c1">#class-rgx=</span>
+
+<span class="c1"># Naming style matching correct constant names.</span>
+<span class="na">const-naming-style</span><span class="o">=</span><span class="s">UPPER_CASE</span>
+
+<span class="c1"># Regular expression matching correct constant names. Overrides const-naming-</span>
+<span class="c1"># style.</span>
+<span class="c1">#const-rgx=</span>
+
+<span class="c1"># Minimum line length for functions/classes that require docstrings, shorter</span>
+<span class="c1"># ones are exempt.</span>
+<span class="na">docstring-min-length</span><span class="o">=</span><span class="s">-1</span>
+
+<span class="c1"># Naming style matching correct function names.</span>
+<span class="na">function-naming-style</span><span class="o">=</span><span class="s">snake_case</span>
+
+<span class="c1"># Regular expression matching correct function names. Overrides function-</span>
+<span class="c1"># naming-style.</span>
+<span class="c1">#function-rgx=</span>
+
+<span class="c1"># Good variable names which should always be accepted, separated by a comma.</span>
+<span class="na">good-names</span><span class="o">=</span><span class="s">i,</span>
+<span class="w">           </span><span class="na">j,</span>
+<span class="w">           </span><span class="na">k,</span>
+<span class="w">           </span><span class="na">ex,</span>
+<span class="w">           </span><span class="na">Run,</span>
+<span class="w">           </span><span class="na">_,</span>
+<span class="w">           </span><span class="na">df,</span>
+<span class="w">           </span><span class="na">n,</span>
+<span class="w">           </span><span class="na">N,</span>
+<span class="w">           </span><span class="na">t,</span>
+<span class="w">           </span><span class="na">T,</span>
+<span class="w">           </span><span class="na">ax</span>
+
+<span class="c1"># Include a hint for the correct naming format with invalid-name.</span>
+<span class="na">include-naming-hint</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># Naming style matching correct inline iteration names.</span>
+<span class="na">inlinevar-naming-style</span><span class="o">=</span><span class="s">any</span>
+
+<span class="c1"># Regular expression matching correct inline iteration names. Overrides</span>
+<span class="c1"># inlinevar-naming-style.</span>
+<span class="c1">#inlinevar-rgx=</span>
+
+<span class="c1"># Naming style matching correct method names.</span>
+<span class="na">method-naming-style</span><span class="o">=</span><span class="s">snake_case</span>
+
+<span class="c1"># Regular expression matching correct method names. Overrides method-naming-</span>
+<span class="c1"># style.</span>
+<span class="c1">#method-rgx=</span>
+
+<span class="c1"># Naming style matching correct module names.</span>
+<span class="na">module-naming-style</span><span class="o">=</span><span class="s">any</span>
+
+<span class="c1"># Regular expression matching correct module names. Overrides module-naming-</span>
+<span class="c1"># style.</span>
+<span class="c1">#module-rgx=</span>
+
+<span class="c1"># Colon-delimited sets of names that determine each other's naming style when</span>
+<span class="c1"># the name regexes allow several styles.</span>
+<span class="na">name-group</span><span class="o">=</span>
+
+<span class="c1"># Regular expression which should only match function or class names that do</span>
+<span class="c1"># not require a docstring.</span>
+<span class="na">no-docstring-rgx</span><span class="o">=</span><span class="s">^_</span>
+
+<span class="c1"># List of decorators that produce properties, such as abc.abstractproperty. Add</span>
+<span class="c1"># to this list to register other decorators that produce valid properties.</span>
+<span class="c1"># These decorators are taken in consideration only for invalid-name.</span>
+<span class="na">property-classes</span><span class="o">=</span><span class="s">abc.abstractproperty</span>
+
+<span class="c1"># Naming style matching correct variable names.</span>
+<span class="na">variable-naming-style</span><span class="o">=</span><span class="s">snake_case</span>
+
+<span class="c1"># Regular expression matching correct variable names. Overrides variable-</span>
+<span class="c1"># naming-style.</span>
+<span class="c1">#variable-rgx=</span>
+
+
+<span class="k">[FORMAT]</span>
+
+<span class="c1"># Expected format of line ending, e.g. empty (any line ending), LF or CRLF.</span>
+<span class="na">expected-line-ending-format</span><span class="o">=</span>
+
+<span class="c1"># Regexp for a line that is allowed to be longer than the limit.</span>
+<span class="na">ignore-long-lines</span><span class="o">=</span><span class="s">^\s*(</span><span class="c1"># )?.*['"]?&lt;?https?://\S+&gt;?</span>
+
+<span class="c1"># Number of spaces of indent required inside a hanging or continued line.</span>
+<span class="na">indent-after-paren</span><span class="o">=</span><span class="s">4</span>
+
+<span class="c1"># String used as indentation unit. This is usually "    " (4 spaces) or "\t" (1</span>
+<span class="c1"># tab).</span>
+<span class="na">indent-string</span><span class="o">=</span><span class="s">'    '</span>
+
+<span class="c1"># Maximum number of characters on a single line.</span>
+<span class="na">max-line-length</span><span class="o">=</span><span class="s">120</span>
+
+<span class="c1"># Maximum number of lines in a module.</span>
+<span class="na">max-module-lines</span><span class="o">=</span><span class="s">1000</span>
+
+<span class="c1"># List of optional constructs for which whitespace checking is disabled. `dict-</span>
+<span class="c1"># separator` is used to allow tabulation in dicts, etc.: {1  : 1,\n222: 2}.</span>
+<span class="c1"># `trailing-comma` allows a space between comma and closing bracket: (a, ).</span>
+<span class="c1"># `empty-line` allows space-only lines.</span>
+<span class="na">no-space-check</span><span class="o">=</span><span class="s">trailing-comma,</span>
+<span class="w">               </span><span class="na">dict-separator</span>
+
+<span class="c1"># Allow the body of a class to be on the same line as the declaration if body</span>
+<span class="c1"># contains single statement.</span>
+<span class="na">single-line-class-stmt</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># Allow the body of an if to be on the same line as the test if there is no</span>
+<span class="c1"># else.</span>
+<span class="na">single-line-if-stmt</span><span class="o">=</span><span class="s">no</span>
+
+
+<span class="k">[LOGGING]</span>
+
+<span class="c1"># Format style used to check logging format string. `old` means using %</span>
+<span class="c1"># formatting, `new` is for `{}` formatting,and `fstr` is for f-strings.</span>
+<span class="na">logging-format-style</span><span class="o">=</span><span class="s">old</span>
+
+<span class="c1"># Logging modules to check that the string format arguments are in logging</span>
+<span class="c1"># function parameter format.</span>
+<span class="na">logging-modules</span><span class="o">=</span><span class="s">logging</span>
+
+
+<span class="k">[MISCELLANEOUS]</span>
+
+<span class="c1"># List of note tags to take in consideration, separated by a comma.</span>
+<span class="na">notes</span><span class="o">=</span><span class="s">FIXME,</span>
+<span class="w">      </span><span class="na">XXX,</span>
+<span class="w">      </span><span class="na">TODO</span>
+
+
+<span class="k">[SIMILARITIES]</span>
+
+<span class="c1"># Ignore comments when computing similarities.</span>
+<span class="na">ignore-comments</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Ignore docstrings when computing similarities.</span>
+<span class="na">ignore-docstrings</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Ignore imports when computing similarities.</span>
+<span class="na">ignore-imports</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Minimum lines number of a similarity.</span>
+<span class="na">min-similarity-lines</span><span class="o">=</span><span class="s">9</span>
+
+
+<span class="k">[SPELLING]</span>
+
+<span class="c1"># Limits count of emitted suggestions for spelling mistakes.</span>
+<span class="na">max-spelling-suggestions</span><span class="o">=</span><span class="s">4</span>
+
+<span class="c1"># Spelling dictionary name. Available dictionaries: none. To make it work,</span>
+<span class="c1"># install the python-enchant package.</span>
+<span class="na">spelling-dict</span><span class="o">=</span>
+
+<span class="c1"># List of comma separated words that should not be checked.</span>
+<span class="na">spelling-ignore-words</span><span class="o">=</span>
+
+<span class="c1"># A path to a file that contains the private dictionary; one word per line.</span>
+<span class="na">spelling-private-dict-file</span><span class="o">=</span>
+
+<span class="c1"># Tells whether to store unknown words to the private dictionary (see the</span>
+<span class="c1"># --spelling-private-dict-file option) instead of raising a message.</span>
+<span class="na">spelling-store-unknown-words</span><span class="o">=</span><span class="s">no</span>
+
+
+<span class="k">[STRING]</span>
+
+<span class="c1"># This flag controls whether the implicit-str-concat-in-sequence should</span>
+<span class="c1"># generate a warning on implicit string concatenation in sequences defined over</span>
+<span class="c1"># several lines.</span>
+<span class="na">check-str-concat-over-line-jumps</span><span class="o">=</span><span class="s">no</span>
+
+
+<span class="k">[TYPECHECK]</span>
+
+<span class="c1"># List of decorators that produce context managers, such as</span>
+<span class="c1"># contextlib.contextmanager. Add to this list to register other decorators that</span>
+<span class="c1"># produce valid context managers.</span>
+<span class="na">contextmanager-decorators</span><span class="o">=</span><span class="s">contextlib.contextmanager</span>
+
+<span class="c1"># List of members which are set dynamically and missed by pylint inference</span>
+<span class="c1"># system, and so shouldn't trigger E1101 when accessed. Python regular</span>
+<span class="c1"># expressions are accepted.</span>
+<span class="na">generated-members</span><span class="o">=</span><span class="s">numpy.*,np.*,collect_list</span>
+
+<span class="c1"># Tells whether missing members accessed in mixin class should be ignored. A</span>
+<span class="c1"># mixin class is detected if its name ends with "mixin" (case insensitive).</span>
+<span class="na">ignore-mixin-members</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># Tells whether to warn about missing members when the owner of the attribute</span>
+<span class="c1"># is inferred to be None.</span>
+<span class="na">ignore-none</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># This flag controls whether pylint should warn about no-member and similar</span>
+<span class="c1"># checks whenever an opaque object is returned when inferring. The inference</span>
+<span class="c1"># can return multiple potential results while evaluating a Python object, but</span>
+<span class="c1"># some branches might not be evaluated, which results in partial inference. In</span>
+<span class="c1"># that case, it might be useful to still emit no-member and other checks for</span>
+<span class="c1"># the rest of the inferred objects.</span>
+<span class="na">ignore-on-opaque-inference</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># List of class names for which member attributes should not be checked (useful</span>
+<span class="c1"># for classes with dynamically set attributes). This supports the use of</span>
+<span class="c1"># qualified names.</span>
+<span class="na">ignored-classes</span><span class="o">=</span><span class="s">optparse.Values,thread._local,_thread._local,numpy,torch,swagger_client</span>
+
+<span class="c1"># List of module names for which member attributes should not be checked</span>
+<span class="c1"># (useful for modules/projects where namespaces are manipulated during runtime</span>
+<span class="c1"># and thus existing member attributes cannot be deduced by static analysis). It</span>
+<span class="c1"># supports qualified module names, as well as Unix pattern matching.</span>
+<span class="na">ignored-modules</span><span class="o">=</span><span class="s">numpy,torch,swagger_client,netCDF4,scipy</span>
+
+<span class="c1"># Show a hint with possible names when a member name was not found. The aspect</span>
+<span class="c1"># of finding the hint is based on edit distance.</span>
+<span class="na">missing-member-hint</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># The minimum edit distance a name should have in order to be considered a</span>
+<span class="c1"># similar match for a missing member name.</span>
+<span class="na">missing-member-hint-distance</span><span class="o">=</span><span class="s">1</span>
+
+<span class="c1"># The total number of similar names that should be taken in consideration when</span>
+<span class="c1"># showing a hint for a missing member.</span>
+<span class="na">missing-member-max-choices</span><span class="o">=</span><span class="s">1</span>
+
+<span class="c1"># List of decorators that change the signature of a decorated function.</span>
+<span class="na">signature-mutators</span><span class="o">=</span>
+
+
+<span class="k">[VARIABLES]</span>
+
+<span class="c1"># List of additional names supposed to be defined in builtins. Remember that</span>
+<span class="c1"># you should avoid defining new builtins when possible.</span>
+<span class="na">additional-builtins</span><span class="o">=</span><span class="s">dbutils</span>
+
+<span class="c1"># Tells whether unused global variables should be treated as a violation.</span>
+<span class="na">allow-global-unused-variables</span><span class="o">=</span><span class="s">yes</span>
+
+<span class="c1"># List of strings which can identify a callback function by name. A callback</span>
+<span class="c1"># name must start or end with one of those strings.</span>
+<span class="na">callbacks</span><span class="o">=</span><span class="s">cb_,</span>
+<span class="w">          </span><span class="na">_cb</span>
+
+<span class="c1"># A regular expression matching the name of dummy variables (i.e. expected to</span>
+<span class="c1"># not be used).</span>
+<span class="na">dummy-variables-rgx</span><span class="o">=</span><span class="s">_+$|(_[a-zA-Z0-9_]*[a-zA-Z0-9]+?$)|dummy|^ignored_|^unused_</span>
+
+<span class="c1"># Argument names that match this expression will be ignored. Default to name</span>
+<span class="c1"># with leading underscore.</span>
+<span class="na">ignored-argument-names</span><span class="o">=</span><span class="s">_.*|^ignored_|^unused_</span>
+
+<span class="c1"># Tells whether we should check for unused import in __init__ files.</span>
+<span class="na">init-import</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># List of qualified module names which can have objects that can redefine</span>
+<span class="c1"># builtins.</span>
+<span class="na">redefining-builtins-modules</span><span class="o">=</span><span class="s">six.moves,past.builtins,future.builtins,builtins,io</span>
+
+
+<span class="k">[CLASSES]</span>
+
+<span class="c1"># List of method names used to declare (i.e. assign) instance attributes.</span>
+<span class="na">defining-attr-methods</span><span class="o">=</span><span class="s">__init__,</span>
+<span class="w">                      </span><span class="na">__new__,</span>
+<span class="w">                      </span><span class="na">setUp,</span>
+<span class="w">                      </span><span class="na">__post_init__</span>
+
+<span class="c1"># List of member names, which should be excluded from the protected access</span>
+<span class="c1"># warning.</span>
+<span class="na">exclude-protected</span><span class="o">=</span><span class="s">_asdict,</span>
+<span class="w">                  </span><span class="na">_fields,</span>
+<span class="w">                  </span><span class="na">_replace,</span>
+<span class="w">                  </span><span class="na">_source,</span>
+<span class="w">                  </span><span class="na">_make</span>
+
+<span class="c1"># List of valid names for the first argument in a class method.</span>
+<span class="na">valid-classmethod-first-arg</span><span class="o">=</span><span class="s">cls</span>
+
+<span class="c1"># List of valid names for the first argument in a metaclass class method.</span>
+<span class="na">valid-metaclass-classmethod-first-arg</span><span class="o">=</span><span class="s">cls</span>
+
+
+<span class="k">[DESIGN]</span>
+
+<span class="c1"># Maximum number of arguments for function / method.</span>
+<span class="na">max-args</span><span class="o">=</span><span class="s">5</span>
+
+<span class="c1"># Maximum number of attributes for a class (see R0902).</span>
+<span class="na">max-attributes</span><span class="o">=</span><span class="s">7</span>
+
+<span class="c1"># Maximum number of boolean expressions in an if statement (see R0916).</span>
+<span class="na">max-bool-expr</span><span class="o">=</span><span class="s">5</span>
+
+<span class="c1"># Maximum number of branch for function / method body.</span>
+<span class="na">max-branches</span><span class="o">=</span><span class="s">12</span>
+
+<span class="c1"># Maximum number of locals for function / method body.</span>
+<span class="na">max-locals</span><span class="o">=</span><span class="s">15</span>
+
+<span class="c1"># Maximum number of parents for a class (see R0901).</span>
+<span class="na">max-parents</span><span class="o">=</span><span class="s">7</span>
+
+<span class="c1"># Maximum number of public methods for a class (see R0904).</span>
+<span class="na">max-public-methods</span><span class="o">=</span><span class="s">20</span>
+
+<span class="c1"># Maximum number of return / yield for function / method body.</span>
+<span class="na">max-returns</span><span class="o">=</span><span class="s">6</span>
+
+<span class="c1"># Maximum number of statements in function / method body.</span>
+<span class="na">max-statements</span><span class="o">=</span><span class="s">50</span>
+
+<span class="c1"># Minimum number of public methods for a class (see R0903).</span>
+<span class="na">min-public-methods</span><span class="o">=</span><span class="s">2</span>
+
+
+<span class="k">[IMPORTS]</span>
+
+<span class="c1"># List of modules that can be imported at any level, not just the top level</span>
+<span class="c1"># one.</span>
+<span class="na">allow-any-import-level</span><span class="o">=</span>
+
+<span class="c1"># Allow wildcard imports from modules that define __all__.</span>
+<span class="na">allow-wildcard-with-all</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># Analyse import fallback blocks. This can be used to support both Python 2 and</span>
+<span class="c1"># 3 compatible code, which means that the block might have code that exists</span>
+<span class="c1"># only in one or another interpreter, leading to false positives when analysed.</span>
+<span class="na">analyse-fallback-blocks</span><span class="o">=</span><span class="s">no</span>
+
+<span class="c1"># Deprecated modules which should not be used, separated by a comma.</span>
+<span class="na">deprecated-modules</span><span class="o">=</span><span class="s">optparse,tkinter.tix</span>
+
+<span class="c1"># Create a graph of external dependencies in the given file (report RP0402 must</span>
+<span class="c1"># not be disabled).</span>
+<span class="na">ext-import-graph</span><span class="o">=</span>
+
+<span class="c1"># Create a graph of every (i.e. internal and external) dependencies in the</span>
+<span class="c1"># given file (report RP0402 must not be disabled).</span>
+<span class="na">import-graph</span><span class="o">=</span>
+
+<span class="c1"># Create a graph of internal dependencies in the given file (report RP0402 must</span>
+<span class="c1"># not be disabled).</span>
+<span class="na">int-import-graph</span><span class="o">=</span>
+
+<span class="c1"># Force import order to recognize a module as part of the standard</span>
+<span class="c1"># compatibility libraries.</span>
+<span class="na">known-standard-library</span><span class="o">=</span>
+
+<span class="c1"># Force import order to recognize a module as part of a third party library.</span>
+<span class="na">known-third-party</span><span class="o">=</span><span class="s">enchant, azureiai-logistics-inventoryplanning</span>
+
+<span class="c1"># Couples of modules and preferred modules, separated by a comma.</span>
+<span class="na">preferred-modules</span><span class="o">=</span>
+
+
+<span class="k">[EXCEPTIONS]</span>
+
+<span class="c1"># Exceptions that will emit a warning when being caught. Defaults to</span>
+<span class="c1"># "BaseException, Exception".</span>
+<span class="na">overgeneral-exceptions</span><span class="o">=</span><span class="s">BaseException,</span>
+<span class="w">                       </span><span class="na">Exception</span>
+</pre></div>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/pylint.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Michele Vallisneri.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

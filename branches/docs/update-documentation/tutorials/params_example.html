@@ -640,14 +640,14 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="fast-likelihood-evaluation-with-params">
 <h1>Fast likelihood evaluation with <code class="docutils literal notranslate"><span class="pre">Params</span></code><a class="headerlink" href="#fast-likelihood-evaluation-with-params" title="Link to this heading">#</a></h1>
-<p>A discovery likelihood <code class="docutils literal notranslate"><span class="pre">logL</span></code> is normally called with a parameter <strong>dict</strong> keyed by name. Under JAX every dict entry is a separate pytree leaf, so a jitted <code class="docutils literal notranslate"><span class="pre">logL</span></code> has one input binding per parameter and <code class="docutils literal notranslate"><span class="pre">jax.value_and_grad</span></code> produces a leaf-per-parameter cotangent. For a full PTA (~136 parameters) that per-leaf marshalling at the jit boundary – not the linear algebra – dominates the GPU forward/grad time.</p>
+<p>A Discovery likelihood <code class="docutils literal notranslate"><span class="pre">logL</span></code> is normally called with a parameter <strong>dict</strong> keyed by name. Under JAX every dict entry is a separate pytree leaf, so a jitted <code class="docutils literal notranslate"><span class="pre">logL</span></code> has one input binding per parameter and <code class="docutils literal notranslate"><span class="pre">jax.value_and_grad</span></code> produces a leaf-per-parameter cotangent. For a full PTA (~136 parameters) that per-leaf marshalling at the JIT boundary – not the linear algebra – dominates the GPU forward/grad time.</p>
 <p><a class="reference internal" href="../api/index.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">discovery.Params</span></code></span></a> solves this: it stores every parameter in <strong>one flat array</strong> plus a static layout, and registers as a <em>single-leaf</em> JAX pytree. It is also a read-only <code class="docutils literal notranslate"><span class="pre">Mapping</span></code>, so a dict-based <code class="docutils literal notranslate"><span class="pre">logL</span></code> indexes it unchanged.</p>
-<p>This notebook shows, for a single pulsar (<code class="docutils literal notranslate"><span class="pre">B1855+09</span></code> from the shipped 15yr data):</p>
+<p>This notebook shows, for a single pulsar (<code class="docutils literal notranslate"><span class="pre">B1855+09</span></code> from the bundled 15-year dataset):</p>
 <ol class="arabic simple">
 <li><p>sampling parameters from their uniform priors,</p></li>
 <li><p>wrapping them in a <code class="docutils literal notranslate"><span class="pre">Params</span></code> object,</p></li>
 <li><p>calling the jitted likelihood and its gradient, and</p></li>
-<li><p>using <code class="docutils literal notranslate"><span class="pre">Params</span></code> inside a <code class="docutils literal notranslate"><span class="pre">numpyro</span></code> model.</p></li>
+<li><p>using <code class="docutils literal notranslate"><span class="pre">Params</span></code> inside a NumPyro model.</p></li>
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -775,8 +775,8 @@ grad  : Params(size=2, nparams=2) -&gt; [  -5.45665359 -124.20598362]
 </div>
 </div>
 </section>
-<section id="using-params-in-a-numpyro-model">
-<h2>4. Using <code class="docutils literal notranslate"><span class="pre">Params</span></code> in a <code class="docutils literal notranslate"><span class="pre">numpyro</span></code> model<a class="headerlink" href="#using-params-in-a-numpyro-model" title="Link to this heading">#</a></h2>
+<section id="use-params-in-a-numpyro-model">
+<h2>4. Use <code class="docutils literal notranslate"><span class="pre">Params</span></code> in a NumPyro model<a class="headerlink" href="#use-params-in-a-numpyro-model" title="Link to this heading">#</a></h2>
 <p>This section requires NumPyro. See <a class="reference internal" href="../installation.html#running-the-notebooks"><span class="std std-ref">Running the notebooks</span></a> for setup.</p>
 <p>To keep the single-leaf benefit through MCMC, sample <strong>one flat array</strong> site rather than one site per parameter, then rebuild a <code class="docutils literal notranslate"><span class="pre">Params</span></code> from it inside the model. <code class="docutils literal notranslate"><span class="pre">make_layout</span></code> gives the static layout, and <code class="docutils literal notranslate"><span class="pre">prior.getprior_uniform</span></code> gives the per-parameter uniform bounds.</p>
 <div class="cell docutils container">
@@ -921,7 +921,7 @@ B1855+09_red_noise_log10_A     mean=-14.043  std=0.307
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-from-the-uniform-priors">1. Sample from the uniform priors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wrap-the-dict-in-a-params-object">2. Wrap the dict in a <code class="docutils literal notranslate"><span class="pre">Params</span></code> object</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-the-jitted-likelihood-and-its-gradient">3. Call the jitted likelihood and its gradient</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-params-in-a-numpyro-model">4. Using <code class="docutils literal notranslate"><span class="pre">Params</span></code> in a <code class="docutils literal notranslate"><span class="pre">numpyro</span></code> model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-params-in-a-numpyro-model">4. Use <code class="docutils literal notranslate"><span class="pre">Params</span></code> in a NumPyro model</a></li>
 </ul>
   </nav></div>
 

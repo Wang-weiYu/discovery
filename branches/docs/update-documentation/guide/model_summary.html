@@ -640,14 +640,10 @@
                   
   <section id="inspecting-a-model">
 <h1>Inspecting a model<a class="headerlink" href="#inspecting-a-model" title="Link to this heading">#</a></h1>
-<p>Once you have assembled a likelihood it is easy to lose track of exactly what
-went into it: which signals are present, how many basis functions each one
-contributes. Given the way objects are built in discovery, it can also be
-difficult to figure out what parts of a <code class="docutils literal notranslate"><span class="pre">Likelihood</span></code> object correspond to
-which mathematical terms.</p>
-<p>For this reason, discovery offers a few ways to visualize the model, and
-also offers some directions to the user on where to find pieces of the model
-they may want to use.</p>
+<p>Once you have assembled a likelihood, it is easy to lose track of which
+signals are present, how many basis functions each signal contributes, and
+where each mathematical term appears in the likelihood object.</p>
+<p>Discovery offers several ways to visualize the model and locate its components.</p>
 <section id="a-first-look">
 <h2>A first look<a class="headerlink" href="#a-first-look" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">discovery</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ds</span>
@@ -680,15 +676,15 @@ they may want to use.</p>
 </div>
 <p>Each signal row shows its name, what kind of object it is, the shape of its
 design (basis) matrix as <em>(number of TOAs) x (number of basis functions)</em>, and
-how many free parameters it carries. By default both are listed beneath each
-signal: the free parameters with their uniform prior ranges, and the fixed
+how many free parameters it carries. By default, both kinds of parameters are
+listed beneath each signal: the free parameters with their uniform prior ranges, and the fixed
 parameters (e.g. white noise pinned from a noise dictionary) with a <code class="docutils literal notranslate"><span class="pre">(fixed)</span></code>
 marker (see <em>Toggles</em> below to change this).</p>
 </section>
 <section id="multiple-pulsars">
 <h2>Multiple pulsars<a class="headerlink" href="#multiple-pulsars" title="Link to this heading">#</a></h2>
 <p>For a <a class="reference internal" href="../api/likelihood.html#discovery.likelihood.GlobalLikelihood" title="discovery.likelihood.GlobalLikelihood"><code class="xref py py-class docutils literal notranslate"><span class="pre">GlobalLikelihood</span></code></a> or
-<a class="reference internal" href="../api/likelihood.html#discovery.likelihood.ArrayLikelihood" title="discovery.likelihood.ArrayLikelihood"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrayLikelihood</span></code></a> the summary prints one block per pulsar,
+<a class="reference internal" href="../api/likelihood.html#discovery.likelihood.ArrayLikelihood" title="discovery.likelihood.ArrayLikelihood"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrayLikelihood</span></code></a>, the summary prints one block per pulsar,
 followed by a <strong>common / correlated signals</strong> section for shared red noise,
 correlated (e.g. Hellings–Downs) processes, and external deterministic
 signals. Correlated signals report their overlap-reduction function and the
@@ -717,14 +713,14 @@ covariance — with each signal’s <em>live handle</em> alongside it:</p>
 </div>
 <p>Those handles are real: <code class="docutils literal notranslate"><span class="pre">model.signals[4]</span></code> <em>is</em> the red-noise component, and
 <code class="docutils literal notranslate"><span class="pre">.F</span></code> (its basis) / <code class="docutils literal notranslate"><span class="pre">.Phi</span></code> (its prior) / <code class="docutils literal notranslate"><span class="pre">.index</span></code> (its coefficient slice)
-are returned by reference — no copies. For a multi-pulsar model the per-pulsar
+are returned by reference — no copies. For a multi-pulsar model, the per-pulsar
 handles are <code class="docutils literal notranslate"><span class="pre">psls[k].signals[i]</span></code>, and shared signals carry <code class="docutils literal notranslate"><span class="pre">commongp</span></code> /
 <code class="docutils literal notranslate"><span class="pre">globalgp</span></code> with each pulsar’s slice into the stacked basis.</p>
 <p>If you’ve ever wondered what all of the <code class="docutils literal notranslate"><span class="pre">.N.N.N</span></code> structure
 corresponds to — <code class="docutils literal notranslate"><span class="pre">model.tree(literal=True)</span></code> mirrors
 the <em>actual nested kernel</em> that the likelihood computes with
 (<code class="docutils literal notranslate"><span class="pre">model.N</span></code>, <code class="docutils literal notranslate"><span class="pre">model.N.N</span></code>, …). With the default
-<code class="docutils literal notranslate"><span class="pre">concat=True</span></code> the constant GPs are fused into a single Woodbury layer, shown
+<code class="docutils literal notranslate"><span class="pre">concat=True</span></code>, the constant GPs are fused into a single Woodbury layer, shown
 with their column slices:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>├─ + rednoise       GP, variable prior     7758×60     →  N
 ├─ + [ecorrGP, timingmodel] fused  →  N.N.F

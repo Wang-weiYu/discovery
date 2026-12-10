@@ -678,7 +678,7 @@
 </div>
 <section id="load-the-pulsars">
 <h2>Load the pulsars<a class="headerlink" href="#load-the-pulsars" title="Link to this heading">#</a></h2>
-<p>We use the first 10 pulsars from the <code class="docutils literal notranslate"><span class="pre">v1p1</span></code> feather files shipped alongside <code class="docutils literal notranslate"><span class="pre">discovery</span></code>.</p>
+<p>We use the first 10 pulsars from the <code class="docutils literal notranslate"><span class="pre">v1p1</span></code> Feather files shipped alongside <code class="docutils literal notranslate"><span class="pre">discovery</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">datapath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">__path__</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="s1">'../../data'</span>
@@ -863,7 +863,7 @@ an SVG of the top-level graph.</p>
 </section>
 <section id="sample-with-nuts">
 <h2>Sample with NUTS<a class="headerlink" href="#sample-with-nuts" title="Link to this heading">#</a></h2>
-<p>We sample the decentered model with NUTS from <code class="docutils literal notranslate"><span class="pre">numpyro</span></code>. The sample sites are:</p>
+<p>We sample the decentered model with NUTS from NumPyro. The sample sites are:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">xi</span></code> – the whitened GP coefficients, as <strong>one array-shaped site</strong> of shape <code class="docutils literal notranslate"><span class="pre">(npsr,</span> <span class="pre">2*(n_rn</span> <span class="pre">+</span> <span class="pre">n_gw))</span></code> (not one site per pulsar)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">gammas</span></code>, <code class="docutils literal notranslate"><span class="pre">log10_As</span></code> – the red-noise and GWB power-law hyperparameters</p></li>

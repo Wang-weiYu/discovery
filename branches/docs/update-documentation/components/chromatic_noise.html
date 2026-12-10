@@ -665,8 +665,8 @@ constant GP.</p>
 deterministic delays in general, see <a class="reference internal" href="delays.html"><span class="doc">Deterministic Delays</span></a>.</p>
 <section id="what-is-actually-being-inferred">
 <h2>What is actually being inferred<a class="headerlink" href="#what-is-actually-being-inferred" title="Link to this heading">#</a></h2>
-<p>Every chromatic signal in discovery factorizes into a quantity that varies in time and a
-scaling that depends only on radio frequency:</p>
+<p>Every chromatic signal in Discovery factorizes into a quantity that varies in
+time and a scaling factor that depends only on radio frequency:</p>
 <div class="math notranslate nohighlight">
 \[\delta t(t, \nu) \;=\; \underbrace{x(t)}_{\text{the process}}
                  \;\times\; \underbrace{\left(\frac{f_\mathrm{ref}}{\nu}\right)^{\alpha}}_{\text{chromatic scaling}}\]</div>
@@ -767,9 +767,9 @@ imposes a distinctive annual time structure that neither DM nor scattering noise
 </section>
 <section id="dispersion-measure-dm-noise">
 <h2>Dispersion measure (DM) noise<a class="headerlink" href="#dispersion-measure-dm-noise" title="Link to this heading">#</a></h2>
-<p>Cold-plasma dispersion delays the arrival of a pulse by <span class="math notranslate nohighlight">\(\propto \mathrm{DM}/\nu^2\)</span>,
+<p>The delay in pulse arrival due to cold-plasma dispersion is proportional to <span class="math notranslate nohighlight">\(\mathrm{DM}/\nu^2\)</span>,
 so DM noise is the <span class="math notranslate nohighlight">\(\alpha = 2\)</span> case, with <span class="math notranslate nohighlight">\(\alpha\)</span> held fixed rather than
-fitted. In discovery this is a choice of <em>basis</em>: <a class="reference internal" href="../api/signals.html#discovery.signals.fourierbasis_dm" title="discovery.signals.fourierbasis_dm"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis_dm()</span></code></a>
+fitted. In Discovery, this is a choice of <em>basis</em>: <a class="reference internal" href="../api/signals.html#discovery.signals.fourierbasis_dm" title="discovery.signals.fourierbasis_dm"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis_dm()</span></code></a>
 is exactly <a class="reference internal" href="../api/signals.html#discovery.signals.fourierbasis" title="discovery.signals.fourierbasis"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis()</span></code></a> with every row multiplied by
 <span class="math notranslate nohighlight">\((f_\mathrm{ref}/\nu)^2\)</span>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">discovery</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ds</span>

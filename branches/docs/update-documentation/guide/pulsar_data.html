@@ -645,7 +645,7 @@
 <section id="converting-from-enterprise">
 <h2>Converting from Enterprise<a class="headerlink" href="#converting-from-enterprise" title="Link to this heading">#</a></h2>
 <p>If you have existing <a class="reference external" href="https://github.com/nanograv/enterprise">Enterprise</a> <code class="docutils literal notranslate"><span class="pre">Pulsar</span></code> objects,
-you can convert them to Discovery format:</p>
+you can convert them to Discovery’s format:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">discovery</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ds</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">enterprise</span>
 
@@ -657,7 +657,7 @@ you can convert them to Discovery format:</p>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">noisedict</span></code> parameter is optional and allows you to include default noise parameter
-values (e.g., EFAC, EQUAD values) in the Feather file.</p>
+values (e.g., EFAC and EQUAD) in the Feather file.</p>
 </section>
 <section id="loading-pulsar-data">
 <h2>Loading Pulsar Data<a class="headerlink" href="#loading-pulsar-data" title="Link to this heading">#</a></h2>
@@ -691,7 +691,7 @@ values (e.g., EFAC, EQUAD values) in the Feather file.</p>
 </ul>
 </dd>
 <dt><strong>Timing Model</strong></dt><dd><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">psr.Mmat</span></code> - Design matrix for timing model</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psr.Mmat</span></code> - Design matrix for the timing model</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">psr.pos</span></code> - Pulsar sky position (unit vector)</p></li>
 </ul>
 </dd>
@@ -730,10 +730,10 @@ values (e.g., EFAC, EQUAD values) in the Feather file.</p>
 <section id="working-with-pulsar-data">
 <h2>Working with Pulsar Data<a class="headerlink" href="#working-with-pulsar-data" title="Link to this heading">#</a></h2>
 <p>Accessing residuals:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Residuals as numpy array</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Residuals as a NumPy array</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">psr</span><span class="o">.</span><span class="n">residuals</span>
 
-<span class="c1"># Can be used directly in likelihood</span>
+<span class="c1"># Use the residuals directly in the likelihood</span>
 <span class="n">signals</span> <span class="o">=</span> <span class="p">[</span><span class="n">res</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>

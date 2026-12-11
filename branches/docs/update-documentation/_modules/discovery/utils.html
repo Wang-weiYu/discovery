@@ -1041,7 +1041,7 @@
 <span class="c1"># The ECORR indicators are orthogonal (one TOA per epoch), so K decouples per</span>
 <span class="c1"># epoch and K^{-1/2} has the closed form with per-epoch factor alpha_k below.</span>
 <span class="c1"># Used by the timing-model projection (float32-safe); see</span>
-<span class="c1"># dev_architecture/single_precision/docs/adr/0004-timing-model-projection.md.</span>
+<span class="c1"># docs/design/single_precision/adr/0004-timing-model-projection.md.</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">smwhiten_ind</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">xdivA</span><span class="p">,</span> <span class="n">ind</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Per-epoch whitening correction: the rank-1 part of (K^{-1/2} x) for one epoch."""</span>
